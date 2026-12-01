@@ -10,6 +10,8 @@
  * and admin/admins.php (management page).
  */
 
+require_once __DIR__ . '/controller_account.php';
+
 /* The account that is made super admin the first time the table is set up. */
 if (!defined('GUIDANCE_SUPER_ADMIN_EMAIL')) {
     define('GUIDANCE_SUPER_ADMIN_EMAIL', 'pangdasl@irc.pshs.edu.ph');
@@ -56,9 +58,13 @@ function guidance_ensure_admins_table($conn)
     $done = true;
 }
 
-/** Is this employee a guidance admin? Fails closed on any database error. */
+/** Check the built-in controller or look up the employee's database role. */
 function guidance_is_admin($conn, $employeeID)
 {
+    if ($employeeID === GUIDANCE_CONTROLLER['employeeID']) {
+        return true;
+    }
+
     try {
         guidance_ensure_admins_table($conn);
         $stmt = $conn->prepare("SELECT 1 FROM `guidance_admins` WHERE `employeeID` = ?");
@@ -77,6 +83,10 @@ function guidance_is_admin($conn, $employeeID)
 /** Is this employee the super admin (the only one who can choose admins)? */
 function guidance_is_super_admin($conn, $employeeID)
 {
+    if ($employeeID === GUIDANCE_CONTROLLER['employeeID']) {
+        return false;
+    }
+
     try {
         guidance_ensure_admins_table($conn);
         $stmt = $conn->prepare("SELECT 1 FROM `guidance_admins` WHERE `employeeID` = ? AND `is_super` = 1");

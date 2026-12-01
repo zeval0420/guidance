@@ -1,28 +1,47 @@
 <?php
-/* test push */
 /* Guidance admin authentication endpoint (login + forgot password). */
-require(__DIR__ . '/../credentials/db_connection.php');
-include('helperFiles/session_handler.php');
-include(__DIR__ . '/../scilab/helperFiles/variableDeclarations.php');
-
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require __DIR__ . '/PHPMailer/src/Exception.php';
-require __DIR__ . '/PHPMailer/src/PHPMailer.php';
-require __DIR__ . '/PHPMailer/src/SMTP.php';
+require_once __DIR__ . '/helperFiles/controller_account.php';
+require __DIR__ . '/helperFiles/session_handler.php';
 
-/* Admin access is granted per account (guidance_admins table). */
-require_once __DIR__ . '/helperFiles/admin_roles.php';
+function guidance_finish_admin_login(array $user)
+{
+    session_regenerate_id(true);
+    $_SESSION['employeeID'] = $user['employeeID'];
+    $_SESSION['email']      = $user['email'];
+    $_SESSION['firstname']  = $user['firstname'];
+    $_SESSION['middlename'] = $user['middlename'];
+    $_SESSION['lastname']   = $user['lastname'];
+    $_SESSION['username']   = trim($user['firstname'] . ' ' . $user['lastname']);
+    $_SESSION['role']       = 'admin';
+
+    echo 'admin';
+    exit();
+}
 
 if (isset($_POST['action']) && $_POST['action'] === 'loginUser') {
-    $input_identity = trim($_POST['email'] ?? '');
-    $password       = $_POST['password'] ?? '';
+    $input_identity = $_POST['email'] ?? '';
+    $submittedPassword = $_POST['password'] ?? '';
 
-    if ($input_identity === '' || !is_string($password) || $password === '') {
+    if (!is_string($input_identity) || trim($input_identity) === ''
+        || !is_string($submittedPassword) || $submittedPassword === '') {
         echo 'invalid_credentials';
         exit();
     }
+    $input_identity = trim($input_identity);
+
+    if (guidance_is_controller_identity($input_identity)) {
+        if (!password_verify($submittedPassword, GUIDANCE_CONTROLLER_PASSWORD_HASH)) {
+            echo 'invalid_password';
+            exit();
+        }
+        guidance_finish_admin_login(GUIDANCE_CONTROLLER);
+    }
+
+    require __DIR__ . '/../credentials/db_connection.php';
+    require_once __DIR__ . '/helperFiles/admin_roles.php';
 
     /* Accept email or username; append the campus domain for bare names. */
     $is_email = strpos($input_identity, '@') !== false;
@@ -42,8 +61,14 @@ if (isset($_POST['action']) && $_POST['action'] === 'loginUser') {
     $user = $result->fetch_assoc();
     $stmt->close();
 
+    if ($user['employeeID'] === GUIDANCE_CONTROLLER['employeeID']) {
+        echo 'invalid_email';
+        exit();
+    }
+
     $storedPassword = $user['password'];
-    if (!password_verify($password, $storedPassword) && !hash_equals($storedPassword, md5($password))) {
+    if (!password_verify($submittedPassword, $storedPassword)
+        && !hash_equals($storedPassword, md5($submittedPassword))) {
         echo 'invalid_password';
         exit();
     }
@@ -58,17 +83,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'loginUser') {
         exit();
     }
 
-    /* Admin authenticated — build the session. */
-    $_SESSION['employeeID'] = $user['employeeID'];
-    $_SESSION['email']      = $user['email'];
-    $_SESSION['firstname']  = $user['firstname'];
-    $_SESSION['middlename'] = $user['middlename'];
-    $_SESSION['lastname']   = $user['lastname'];
-    $_SESSION['username']   = trim($user['firstname'] . ' ' . $user['lastname']);
-    $_SESSION['role']       = 'admin';
-
-    echo 'admin';
-    exit();
+    guidance_finish_admin_login($user);
 }
 
 if (isset($_POST['action']) && $_POST['action'] === 'forgotPassword') {
@@ -78,6 +93,17 @@ if (isset($_POST['action']) && $_POST['action'] === 'forgotPassword') {
         echo 'Email not found.';
         exit();
     }
+
+    if (guidance_is_controller_identity($email)) {
+        echo 'The controller password is managed in the application configuration.';
+        exit();
+    }
+
+    require __DIR__ . '/../credentials/db_connection.php';
+    include __DIR__ . '/../scilab/helperFiles/variableDeclarations.php';
+    require __DIR__ . '/PHPMailer/src/Exception.php';
+    require __DIR__ . '/PHPMailer/src/PHPMailer.php';
+    require __DIR__ . '/PHPMailer/src/SMTP.php';
 
     /* Locate an active account in the accounts table. */
     $stmt = $conn->prepare("SELECT firstname, lastname, email, password FROM accounts WHERE email = ? AND status = 'active'");

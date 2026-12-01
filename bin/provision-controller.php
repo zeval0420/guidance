@@ -11,17 +11,14 @@ if (strlen($controllerPassword) < 8 || strlen($controllerPassword) > 72 || str_c
     exit(1);
 }
 
-const CONTROLLER_ID = 'GCU-CONTROLLER';
-const CONTROLLER_USERNAME = 'admin.controller';
-const CONTROLLER_EMAIL = 'admin.controller@irc.pshs.edu.ph';
-
+require __DIR__ . '/../helperFiles/controller_account.php';
 require __DIR__ . '/../../credentials/db_connection.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $employeeID = CONTROLLER_ID;
-    $username = CONTROLLER_USERNAME;
-    $email = CONTROLLER_EMAIL;
+    $employeeID = GUIDANCE_CONTROLLER['employeeID'];
+    $username = GUIDANCE_CONTROLLER['username'];
+    $email = GUIDANCE_CONTROLLER['email'];
 
     $conn->begin_transaction();
     $lookup = $conn->prepare(

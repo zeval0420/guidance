@@ -97,6 +97,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password   = $_POST['password'] ?? '';
     $confirm    = $_POST['password_confirm'] ?? '';
 
+    if (strcasecmp($employeeID, GUIDANCE_CONTROLLER['employeeID']) === 0
+        || guidance_is_controller_identity($username) || guidance_is_controller_identity($email)) {
+        flash_and_redirect('danger', 'The controller account is managed in the application configuration.');
+    }
+
     $errors = [];
 
     /* Existing row (for update): must exist and be an admin account. */
@@ -367,6 +372,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
                     <?php endif; ?>
                     <?php foreach ($admins as $a): ?>
                         <?php $rowIsSuper = (int)$a['is_super'] === 1; ?>
+                        <?php $rowIsController = $a['employeeID'] === GUIDANCE_CONTROLLER['employeeID']; ?>
                         <tr>
                             <td><?php echo h($a['employeeID']); ?></td>
                             <td>
@@ -382,7 +388,9 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
                             <td><?php echo h($a['type']); ?></td>
                             <td><span class="badge-status <?php echo h($a['status']); ?>"><?php echo h($a['status']); ?></span></td>
                             <td>
-                                <?php if (!$rowIsSuper || $isSuper): ?>
+                                <?php if ($rowIsController): ?>
+                                    <span>Built-in account</span>
+                                <?php elseif (!$rowIsSuper || $isSuper): ?>
                                     <button type="button" class="btn-liquid btn-edit"
                                         data-employeeid="<?php echo h($a['employeeID']); ?>"
                                         data-username="<?php echo h($a['username']); ?>"
