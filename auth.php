@@ -19,7 +19,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'loginUser') {
     $input_identity = trim($_POST['email'] ?? '');
     $password       = $_POST['password'] ?? '';
 
-    if ($input_identity === '' || $password === '') {
+    if ($input_identity === '' || !is_string($password) || $password === '') {
         echo 'invalid_credentials';
         exit();
     }
@@ -42,7 +42,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'loginUser') {
     $user = $result->fetch_assoc();
     $stmt->close();
 
-    if (md5($password) !== $user['password']) {
+    $storedPassword = $user['password'];
+    if (!password_verify($password, $storedPassword) && !hash_equals($storedPassword, md5($password))) {
         echo 'invalid_password';
         exit();
     }
