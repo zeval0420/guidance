@@ -9,7 +9,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
 
 $quickActions = [
     ['referral/index.php', 'Student Referral Form', 'Refer a student to the Guidance Office. No login required.'],
-    ['forms/call-slip.php', 'Guidance Call Slip', 'Fill in a slip requesting a counseling session.'],
+    ['forms/call-slip.php', 'Guidance Call Slip', 'Send a counseling session request to Guidance.'],
     ['forms/admission-slip.php', 'Guidance Admission Slip', 'Fill in a slip documenting a Guidance Office visit.'],
 ];
 ?>

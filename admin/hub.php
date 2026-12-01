@@ -181,9 +181,10 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             <div class="hub-card">
                 <span class="card-ico"><i class="bi bi-file-earmark-text"></i></span>
                 <h3>Guidance Forms</h3>
-                <p>Fill in and print guidance slips and interview reports.</p>
+                <p>Review submitted call slips and fill in guidance forms.</p>
                 <div class="card-links">
                     <a href="../forms/call-slip.php"><i class="bi bi-file-earmark-text"></i> Guidance Call Slip</a>
+                    <a href="../forms/call-slip-dashboard.php"><i class="bi bi-table"></i> Call Slip Dashboard</a>
                     <a href="../forms/admission-slip.php"><i class="bi bi-file-earmark-text"></i> Guidance Admission Slip</a>
                     <a href="../forms/interview-report.php"><i class="bi bi-file-earmark-text"></i> Interview Report Form</a>
                 </div>

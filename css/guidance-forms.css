@@ -4,6 +4,10 @@
     padding: 24px 16px 48px;
 }
 
+.guidance-form-wide {
+    width: min(100%, 1160px);
+}
+
 .guidance-form-nav {
     margin-bottom: 16px;
 }
@@ -74,7 +78,8 @@
 }
 
 .form-field input,
-.form-field textarea {
+.form-field textarea,
+.form-field select {
     display: block;
     width: 100%;
     min-width: 0;
@@ -121,6 +126,164 @@ fieldset.form-section {
 
 .guidance-print-value {
     display: none;
+}
+
+.call-slip-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+}
+
+.call-slip-choice input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    color: var(--color-primary);
+}
+
+.call-slip-choice input:checked::after {
+    content: '';
+    width: 0.35em;
+    height: 0.6em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+
+.call-slip-choice input:focus-visible {
+    outline: 2px solid var(--color-primary-mid);
+    outline-offset: 3px;
+}
+
+.call-slip-field-help {
+    margin: 0 0 12px;
+    color: var(--color-text-secondary);
+}
+
+.form-feedback {
+    padding: 12px 16px;
+    margin: 0 0 12px;
+    border-left: 4px solid #1d7953;
+    background: #ecf7f1;
+}
+
+.form-feedback-error {
+    border-color: #a73440;
+    background: #fff2f2;
+}
+
+.form-feedback ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.call-slip-table-scroll {
+    overflow-x: auto;
+}
+
+.call-slip-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.call-slip-table th,
+.call-slip-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.call-slip-table th {
+    background: #eef3fb;
+    color: var(--color-primary);
+}
+
+.call-slip-student-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.call-slip-student-list li + li {
+    margin-top: 8px;
+}
+
+.call-slip-student-list small,
+.call-slip-approval-by {
+    display: block;
+    color: var(--color-text-secondary);
+}
+
+.call-slip-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #fff1ce;
+    color: #674900;
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.call-slip-approved {
+    background: #e1f2e9;
+    color: #155838;
+}
+
+.call-slip-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.call-slip-print dl,
+.call-slip-print ol {
+    margin: 0;
+}
+
+.call-slip-print dd {
+    min-height: 1.3em;
+    margin: 0;
+    border-bottom: 1px solid #77869e;
+    overflow-wrap: anywhere;
+}
+
+.call-slip-print dt {
+    font-weight: 650;
+}
+
+.call-slip-print ol {
+    padding-left: 20px;
+    overflow-wrap: anywhere;
+}
+
+.call-slip-print-section {
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.call-slip-print-section h2 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.call-slip-print > * + *,
+.call-slip-print-actions {
+    margin-top: 12px;
+}
+
+.call-slip-print + .guidance-form-code {
+    margin-top: 12px;
 }
 
 @media (max-width: 540px) {
