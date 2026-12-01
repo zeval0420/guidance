@@ -7,6 +7,12 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
     header("Location: admin/hub.php");
     exit();
 }
+
+$quickActions = [
+    ['referral/index.php', 'Student Referral Form', 'Refer a student to the Guidance Office. No login required.'],
+    ['forms/call-slip.php', 'Guidance Call Slip', 'Fill in a slip requesting a counseling session.'],
+    ['forms/admission-slip.php', 'Guidance Admission Slip', 'Fill in a slip documenting a Guidance Office visit.'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -694,8 +700,9 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
                         <div id="view-actions">
                             <p class="section-label">Quick Actions</p>
                             <ul class="action-list">
+                                <?php foreach ($quickActions as [$url, $title, $description]): ?>
                                 <li>
-                                    <a class="action-btn" href="referral/index.php">
+                                    <a class="action-btn" href="<?= htmlspecialchars($url) ?>">
                                         <span class="action-ico">
                                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -707,8 +714,8 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
                                             </svg>
                                         </span>
                                         <span class="action-text">
-                                            <strong>Student Referral Form</strong>
-                                            <span>Refer a student to the Guidance Office. No login required.</span>
+                                            <strong><?= htmlspecialchars($title) ?></strong>
+                                            <span><?= htmlspecialchars($description) ?></span>
                                         </span>
                                         <svg class="action-arrow" width="18" height="18" viewBox="0 0 24 24"
                                             fill="none" stroke="currentColor" stroke-width="2.2"
@@ -717,6 +724,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
                                         </svg>
                                     </a>
                                 </li>
+                                <?php endforeach; ?>
                             </ul>
 
                             <div class="admin-spacer"></div>
@@ -795,8 +803,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
                 <div class="visual-panel-img"></div>
                 <div class="visual-overlay">
                     <h2>Guidance Records Hub</h2>
-                    <p>Submit a student referral, or sign in as an admin to manage referral submissions across the
-                        Ilocos Region Campus.</p>
+                    <p>Submit a student referral, fill in a guidance slip, or sign in to the Guidance Hub.</p>
                 </div>
             </div>
 

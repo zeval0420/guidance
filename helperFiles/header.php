@@ -11,6 +11,6 @@
 
     <!-- UNCHANGED: .system-name + d-none d-md-block classes intact -->
     <div class="system-name d-none d-md-block">
-        <span>GUIDANCE REFERRAL</span>
+        <span><?= htmlspecialchars($system_name ?? 'GUIDANCE REFERRAL') ?></span>
     </div>
 </header>

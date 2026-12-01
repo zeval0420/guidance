@@ -1,0 +1,217 @@
+.guidance-form-main {
+    width: min(100%, 860px);
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.guidance-form-nav {
+    margin-bottom: 16px;
+}
+
+.guidance-form-nav a {
+    color: var(--color-primary);
+    font-weight: 650;
+}
+
+.guidance-form-card {
+    padding: clamp(16px, 5vw, 36px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.guidance-form-heading {
+    margin-bottom: 24px;
+}
+
+.guidance-form-heading h1 {
+    margin: 4px 0 8px;
+    font-size: clamp(1.6rem, 4vw, 2.15rem);
+    color: var(--color-primary);
+}
+
+.guidance-form-heading p {
+    margin: 0;
+}
+
+.guidance-form-instructions,
+.guidance-form-code {
+    color: var(--color-text-secondary);
+}
+
+#guidance-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+}
+
+.form-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-signatures {
+    align-items: end;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.form-field > label,
+.form-field > span:first-child,
+.form-section legend {
+    font-weight: 650;
+}
+
+.form-field input,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #77869e;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--color-text-primary);
+    font-size: 1rem;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-section {
+    min-width: 0;
+    margin: 0;
+}
+
+fieldset.form-section {
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.form-section .form-grid + .form-grid,
+.form-section > .form-field + .form-field {
+    margin-top: 12px;
+}
+
+.signature-line {
+    margin-top: 26px;
+    padding-top: 4px;
+    border-top: 1px solid currentColor;
+    font-size: 0.8rem;
+}
+
+.guidance-form-code {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+.guidance-print-value {
+    display: none;
+}
+
+@media (max-width: 540px) {
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media print {
+    .guidance-form-page,
+    #guidance-form {
+        display: block;
+        min-height: 0;
+        background: #fff;
+        color: #000;
+    }
+
+    .guidance-form-page > .header,
+    .guidance-form-nav,
+    .guidance-form-instructions,
+    .guidance-form-actions,
+    .form-field .guidance-print-source {
+        display: none;
+    }
+
+    .guidance-form-main,
+    .guidance-form-card {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .guidance-form-heading {
+        margin-bottom: 12pt;
+    }
+
+    .guidance-form-heading h1 {
+        font-size: 18pt;
+    }
+
+    #guidance-form > * + * {
+        margin-top: 8pt;
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4pt 12pt;
+        break-inside: avoid;
+    }
+
+    .form-grid-three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    fieldset.form-section {
+        padding: 5pt 8pt;
+    }
+
+    .form-section .form-grid + .form-grid,
+    .form-section > .form-field + .form-field {
+        margin-top: 4pt;
+    }
+
+    .form-field {
+        display: block;
+    }
+
+    .form-field > label,
+    .form-field > span:first-child {
+        display: block;
+    }
+
+    .guidance-print-value {
+        display: block;
+        min-height: 1.3em;
+        border-bottom: 1px solid #555;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .guidance-print-notes {
+        min-height: 3em;
+        margin-top: 2pt;
+        padding: 4pt;
+        border: 1px solid #555;
+    }
+
+    .signature-line {
+        margin-top: 16pt;
+    }
+}

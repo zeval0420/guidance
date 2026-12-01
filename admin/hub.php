@@ -179,6 +179,17 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             </div>
 
             <div class="hub-card">
+                <span class="card-ico"><i class="bi bi-file-earmark-text"></i></span>
+                <h3>Guidance Forms</h3>
+                <p>Fill in and print guidance slips and interview reports.</p>
+                <div class="card-links">
+                    <a href="../forms/call-slip.php"><i class="bi bi-file-earmark-text"></i> Guidance Call Slip</a>
+                    <a href="../forms/admission-slip.php"><i class="bi bi-file-earmark-text"></i> Guidance Admission Slip</a>
+                    <a href="../forms/interview-report.php"><i class="bi bi-file-earmark-text"></i> Interview Report Form</a>
+                </div>
+            </div>
+
+            <div class="hub-card">
                 <span class="card-ico"><i class="bi bi-qr-code-scan"></i></span>
                 <h3>Logbook</h3>
                 <p>Log student visits by QR scan, ID, or name. Time in is automatic; time out is one click.</p>
